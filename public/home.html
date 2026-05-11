@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Procure ai Portal</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <script src="assets/js/theme-loader.js"></script>
+    <style>
+        .home-layout {
+            padding: var(--space-8) 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section {
+            margin-bottom: var(--space-12);
+            text-align: center;
+        }
+
+        .launchpad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-8);
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .main-portal-card {
+            padding: var(--space-12) var(--space-8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: var(--space-6);
+            cursor: pointer;
+            border: 1px solid var(--border-glass);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-portal-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .portal-icon {
+            font-size: 4rem;
+        }
+
+        .portal-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .portal-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .portal-shopping {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(5, 150, 105, 0.05));
+        }
+
+        .portal-admin {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(99, 102, 241, 0.05));
+        }
+
+        .portal-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container home-layout">
+        <header class="welcome-section">
+            <h1
+                style="font-size: 3rem; margin-bottom: 0.5rem; background: linear-gradient(to right, white, var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Procure ai</h1>
+            <p style="color: var(--text-secondary); font-size: var(--font-size-lg);">Selecione o ambiente de trabalho
+            </p>
+        </header>
+
+        <main class="launchpad-grid">
+            <!-- Portal Operacional -->
+            <div class="glass-card main-portal-card portal-shopping"
+                onclick="window.location.href='compras/central-compras.html'">
+                <span class="portal-badge"
+                    style="background: rgba(16, 185, 129, 0.2); color: var(--accent-success);">Operacional</span>
+                <div class="portal-icon">🛒</div>
+                <div class="portal-title">Sistema de Compras</div>
+                <p class="portal-desc">Gerencie solicitações, cotações e o fluxo de suprimentos da organização.</p>
+            </div>
+
+            <!-- Portal Administrativo -->
+            <div class="glass-card main-portal-card portal-admin"
+                onclick="window.location.href='painel-de-controle/painel-de-controle.html'">
+                <span class="portal-badge"
+                    style="background: rgba(59, 130, 246, 0.2); color: var(--accent-primary);">Administração</span>
+                <div class="portal-icon">⚙️</div>
+                <div class="portal-title">Painel de Controle</div>
+                <p class="portal-desc">Configure a infraestrutura, usuários, cargos, centros de custo e catálogos.</p>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

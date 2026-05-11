@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ProcureEase</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <script src="assets/js/theme-loader.js"></script>
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: radial-gradient(circle at top right, #1a1f2e, var(--bg-primary)); }
+        .login-container { width: 100%; max-width: 400px; padding: 1rem; }
+        .login-header { text-align: center; margin-bottom: 2rem; }
+        .login-logo { font-size: 2.5rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+        
+        .reset-link { 
+            display: block; text-align: right; margin-top: 0.75rem; 
+            font-size: var(--font-size-xs); color: var(--accent-primary); 
+            text-decoration: none; transition: var(--transition-fast);
+        }
+        .reset-link:hover { opacity: 0.8; text-decoration: underline; }
+
+        /* Modal Reset */
+        .modal-overlay { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8); 
+            backdrop-filter: blur(8px); display: none; align-items: center; 
+            justify-content: center; z-index: 1000; padding: var(--space-4);
+        }
+        .modal-content { width: 100%; max-width: 400px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="glass-card" style="padding: 2.5rem;">
+            <div class="login-header">
+                <div class="login-logo">Saipos</div>
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Inteligência para servir</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">E-mail Corporativo</label>
+                    <input type="email" id="email" name="email" class="input-premium" placeholder="seuemail@saipos.com" required>
+                </div>
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" class="input-premium" placeholder="••••••••" required>
+                </div>
+                <a href="#" class="reset-link" id="link-forgot-password">Esqueceu sua senha?</a>
+
+                <button type="submit" id="btn-login" class="btn-premium" style="margin-top: 2rem; width: 100%;">
+                    <span>Acessar Painel</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Recuperar Senha / Código de Acesso -->
+    <div id="modal-reset" class="modal-overlay">
+        <div class="glass-card modal-content" style="padding: 2.5rem;">
+            
+            <!-- Passo 1: Solicitar Código -->
+            <div id="reset-step-1">
+                <h3 style="margin-bottom: 1rem; font-size: var(--font-size-xl);">Recuperar Acesso</h3>
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: 2rem;">
+                    Digite seu e-mail cadastrado e enviaremos um código de acesso temporário com o layout Saipos.
+                </p>
+                <form id="form-reset-step-1">
+                    <div class="form-group">
+                        <label for="reset-email">E-mail do Cadastro</label>
+                        <input type="email" id="reset-email" class="input-premium" placeholder="exemplo@saipos.com" required>
+                    </div>
+                    <div style="margin-top: 2rem; display: flex; gap: var(--space-4);">
+                        <button type="button" class="btn-premium btn-cancel-reset" style="background: rgba(255,255,255,0.05); flex: 1;">Cancelar</button>
+                        <button type="submit" class="btn-premium" style="flex: 2;">Enviar Código</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Passo 2: Validar Código -->
+            <div id="reset-step-2" style="display: none;">
+                <h3 style="margin-bottom: 1rem; font-size: var(--font-size-xl); text-align: center;">Digite o Código</h3>
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: 2rem; text-align: center;">
+                    Enviamos um código de 6 dígitos para o seu e-mail.
+                </p>
+                <form id="form-reset-step-2">
+                    <div class="form-group">
+                        <input type="text" id="reset-code" class="input-premium" 
+                               placeholder="000000" maxlength="6" 
+                               style="text-align: center; font-size: 2rem; letter-spacing: 10px; font-weight: bold;" required>
+                    </div>
+                    <button type="submit" class="btn-premium" style="margin-top: 2rem; width: 100%;">
+                        Validar e Entrar
+                    </button>
+                    <button type="button" id="btn-back-to-step-1" style="background: none; border: none; color: var(--accent-primary); width: 100%; margin-top: 1rem; cursor: pointer; font-size: 0.8rem;">
+                        Não recebi o e-mail (Tentar novamente)
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/pages/login.page.js"></script>
+</body>
+</html>

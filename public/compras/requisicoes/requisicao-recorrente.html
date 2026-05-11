@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Despesa Recorrente - ProcureEase</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../../assets/css/components/buttons.css">
+    <script src="../../assets/js/theme-loader.js"></script>
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-8);
+            margin-top: var(--space-8);
+        }
+
+        .recurring-badge {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="padding: var(--space-8) 0;">
+        <header style="margin-bottom: var(--space-8); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <a href="../central-compras.html" style="color: var(--accent-primary); font-size: var(--font-size-sm); display: block; text-decoration: none; margin-bottom: var(--space-2);">← Central de Compras</a>
+                <h1 style="font-size: 2.2rem; letter-spacing: -1px; font-weight: 800;">Despesa Recorrente</h1>
+                <p style="color: var(--text-secondary);">Cadastre contratos ou contas fixas para fluxo de aprovação e pagamento.</p>
+            </div>
+            <div class="recurring-badge">Contrato / Assinatura</div>
+        </header>
+
+        <form id="form-requisicao-recorrente" class="form-grid">
+            <!-- Coluna Principal -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+                
+                <section class="glass-card" style="padding: var(--space-6);">
+                    <h3 style="color: #fff; margin-bottom: var(--space-4); font-size: 1.1rem;">🏛️ Detalhes do Contrato</h3>
+                    <div class="form-group" style="margin-bottom: var(--space-4);">
+                        <label>Nome da Despesa / Fornecedor</label>
+                        <input type="text" class="input-premium" placeholder="Ex: Aluguel Sede, Amazon Web Services..." required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label>Valor da Parcela (Estimado)</label>
+                            <input type="number" class="input-premium" placeholder="0.00" required step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Periodicidade</label>
+                            <select class="input-premium" required>
+                                <option value="mensal">Mensal</option>
+                                <option value="bimestral">Bimestral</option>
+                                <option value="trimestral">Trimestral</option>
+                                <option value="semestral">Semestral</option>
+                                <option value="anual">Anual</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card" style="padding: var(--space-6);">
+                    <h3 style="color: #fff; margin-bottom: var(--space-4); font-size: 1.1rem;">📅 Vigência e Prazos</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label>Início do Contrato</label>
+                            <input type="date" class="input-premium" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Término (Opcional)</label>
+                            <input type="date" class="input-premium">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: var(--space-4);">
+                        <label>Dia do Vencimento</label>
+                        <input type="number" class="input-premium" min="1" max="31" placeholder="Ex: 10">
+                    </div>
+                </section>
+            </div>
+
+            <!-- Coluna Lateral -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+                <section class="glass-card" style="padding: var(--space-6);">
+                    <h3 style="color: #fff; margin-bottom: var(--space-4); font-size: 1.1rem;">⚙️ Alocação</h3>
+                    
+                    <div class="form-group" style="margin-bottom: var(--space-4);">
+                        <label>Centro de Custo (Seu Setor)</label>
+                        <div id="display-centro-custo" style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); color: #00ffff; font-weight: 700;">
+                            Carregando...
+                        </div>
+                        <input type="hidden" id="input-centro-custo-id">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Moeda</label>
+                        <select class="input-premium" id="select-moeda">
+                            <option value="BRL">Real (BRL)</option>
+                            <option value="USD">Dólar (USD)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-premium" style="width: 100%; padding: var(--space-4); background: linear-gradient(135deg, #00ffff 0%, #008888 100%);">
+                    <span style="color: #000; font-weight: 800;">Ativar Despesa</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="../../assets/js/pages/compras/requisicoes/requisicao-recorrente.page.js"></script>
+</body>
+</html>

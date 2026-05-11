@@ -1,0 +1,6 @@
+/* Forms Premium Styles */
+.form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.form-group label { font-size: var(--font-size-sm); font-weight: 500; color: var(--text-secondary); margin-left: var(--space-1); }
+.input-premium { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); color: var(--text-primary); transition: var(--transition-normal); font-size: var(--font-size-base); }
+.input-premium:focus { border-color: var(--accent-primary); background: rgba(255, 255, 255, 0.05); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+.input-premium::placeholder { color: var(--text-muted); }

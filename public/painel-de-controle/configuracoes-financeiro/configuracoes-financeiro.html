@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações Financeiras - Saipos</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <script src="../../assets/js/theme-loader.js"></script>
+    <style>
+        .panel-layout { padding: var(--space-8) 0; min-height: 100vh; }
+        .panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); margin-top: var(--space-12); }
+        .config-card { padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-4); cursor: pointer; border: 1px solid var(--border-glass); transition: var(--transition-normal); min-height: 280px; justify-content: center; }
+        .config-card:hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-8px); border-color: var(--accent-primary); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .config-icon { font-size: 3rem; margin-bottom: var(--space-2); filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.3)); }
+        .config-label { font-weight: 700; font-size: var(--font-size-xl); letter-spacing: -0.5px; }
+        .config-desc { font-size: var(--font-size-sm); color: var(--text-secondary); line-height: 1.6; max-width: 240px; }
+    </style>
+</head>
+<body>
+    <div class="container panel-layout">
+        <header>
+            <a href="../painel-de-controle.html" style="color: var(--accent-primary); font-size: var(--font-size-sm); margin-bottom: var(--space-2); display: block; text-decoration: none;">← Voltar ao Painel Administrativo</a>
+            <h1 style="font-size: 2.5rem; letter-spacing: -1px;">Configurações Financeiras</h1>
+            <p style="color: var(--text-secondary); font-size: var(--font-size-lg); max-width: 600px;">Gerencie centros de custo, departamentos e as regras de aprovação financeira da organização.</p>
+        </header>
+
+        <main class="panel-grid">
+            <div class="glass-card config-card" onclick="window.location.href='centros-custo.html'">
+                <div class="config-icon">💰</div>
+                <div class="config-label">Centros de Custos</div>
+                <p class="config-desc">Cadastre e organize os centros de custo e departamentos para alocação de despesas.</p>
+            </div>
+
+            <div class="glass-card config-card" onclick="window.location.href='matriz-alcadas.html'">
+                <div class="config-icon">⚖️</div>
+                <div class="config-label">Matriz de Alçadas</div>
+                <p class="config-desc">Defina os limites financeiros de aprovação para cada cargo da organização.</p>
+            </div>
+
+            <div class="glass-card config-card" onclick="window.location.href='estrutura-rateio.html'">
+                <div class="config-icon">📊</div>
+                <div class="config-label">Estrutura de Rateio</div>
+                <p class="config-desc">Defina as regras de distribuição automática de custos entre departamentos.</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

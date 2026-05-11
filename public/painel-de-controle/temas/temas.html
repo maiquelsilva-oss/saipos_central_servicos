@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temas e Branding - Saipos</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../../assets/css/components/buttons.css">
+    <script src="../../assets/js/theme-loader.js"></script>
+    <style>
+        .branding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-12); }
+        .branding-section { padding: var(--space-8); }
+        .color-preview { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--border-glass); }
+        .logo-preview-box { background: rgba(255,255,255,0.02); border: 2px dashed var(--border-glass); border-radius: 12px; padding: 2rem; text-align: center; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="container" style="padding: var(--space-8) 0;">
+        <header>
+            <a href="../painel-de-controle.html" style="color: var(--accent-primary); font-size: var(--font-size-sm); display: block; text-decoration: none; margin-bottom: var(--space-2);">← Voltar ao Painel</a>
+            <h1 style="font-size: 2.5rem; letter-spacing: -1px;">Temas e Branding</h1>
+            <p style="color: var(--text-secondary);">Customize a identidade visual do portal Saipos.</p>
+        </header>
+
+        <div class="branding-grid" id="theme-presets" style="grid-template-columns: repeat(3, 1fr); margin-bottom: var(--space-12);">
+            <!-- Tema Saipos -->
+            <div class="glass-card preset-card" onclick="setTheme('saipos')" style="cursor: pointer; padding: 2rem; border: 2px solid var(--accent-primary); position: relative;">
+                <div style="position: absolute; top: 10px; right: 10px; font-size: 0.7rem; background: var(--accent-primary); padding: 2px 8px; border-radius: 20px;">OFICIAL</div>
+                <h3 style="margin-bottom: 1rem;">Saipos Original</h3>
+                <div style="display: flex; gap: 5px; margin-bottom: 1rem;">
+                    <div style="width: 20px; height: 20px; background: #020617; border-radius: 50%;"></div>
+                    <div style="width: 20px; height: 20px; background: #f26522; border-radius: 50%;"></div>
+                    <div style="width: 20px; height: 20px; background: #f1f5f9; border-radius: 50%;"></div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Mirtilo + Vanilla + Tangerina. O padrão institucional da marca.</p>
+            </div>
+
+            <!-- Tema Claro -->
+            <div class="glass-card preset-card" onclick="setTheme('light')" style="cursor: pointer; padding: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Luz & Foco</h3>
+                <div style="display: flex; gap: 5px; margin-bottom: 1rem;">
+                    <div style="width: 20px; height: 20px; background: #ffffff; border: 1px solid #ddd; border-radius: 50%;"></div>
+                    <div style="width: 20px; height: 20px; background: #3b82f6; border-radius: 50%;"></div>
+                    <div style="width: 20px; height: 20px; background: #1e293b; border-radius: 50%;"></div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Limpo e arejado. Ideal para ambientes muito iluminados.</p>
+            </div>
+
+            <!-- Tema Escuro -->
+            <div class="glass-card preset-card" onclick="setTheme('dark')" style="cursor: pointer; padding: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Modo Noturno</h3>
+                <div style="display: flex; gap: 5px; margin-bottom: 1rem;">
+                    <div style="width: 20px; height: 20px; background: #0f172a; border-radius: 50%;"></div>
+                    <div style="width: 20px; height: 20px; background: #38bdf8; border-radius: 50%;"></div>
+                    <div style="width: 20px; height: 20px; background: #f8fafc; border-radius: 50%;"></div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Moderno e relaxante. Reduz o cansaço visual em longas jornadas.</p>
+            </div>
+        </div>
+
+        <div class="branding-grid">
+            <!-- Gestão de Logotipo -->
+            <section class="glass-card branding-section">
+                <h3 style="margin-bottom: var(--space-6); font-size: var(--font-size-xl);">Logotipo do Sistema</h3>
+                <div class="logo-preview-box">
+                    <img id="logo-preview" src="https://i.ibb.co/Z1JZxCw8/Logo-Vertical-Slogan.png" alt="Preview Logo" style="max-width: 200px; height: auto;">
+                </div>
+                <div class="form-group">
+                    <label for="logo-url">URL do Logotipo (PNG Transparente)</label>
+                    <input type="text" id="logo-url" class="input-premium" placeholder="https://link-da-imagem.com/logo.png">
+                </div>
+                <button class="btn-premium" style="margin-top: 1.5rem; width: 100%;">Atualizar Logotipo</button>
+            </section>
+
+            <!-- Gestão de Cores -->
+            <section class="glass-card branding-section">
+                <h3 style="margin-bottom: var(--space-6); font-size: var(--font-size-xl);">Cores da Marca</h3>
+                
+                <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+                    <div style="display: flex; align-items: center; gap: var(--space-4);">
+                        <div class="color-preview" id="preview-primary" style="background: #f26522;"></div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: var(--font-size-sm); margin-bottom: 4px;">Cor Primária (Saipos)</label>
+                            <input type="text" id="input-primary" class="input-premium" value="#f26522">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: var(--space-4);">
+                        <div class="color-preview" id="preview-secondary" style="background: #2d1b54;"></div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: var(--font-size-sm); margin-bottom: 4px;">Cor Secundária</label>
+                            <input type="text" id="input-secondary" class="input-premium" value="#2d1b54">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-premium" style="margin-top: 2rem; width: 100%;">Salvar Personalização</button>
+            </section>
+        </div>
+
+        <!-- Preview de Componentes -->
+        <section class="glass-card" style="margin-top: var(--space-8); padding: var(--space-8);">
+            <h3 style="margin-bottom: var(--space-6);">Visualização de Componentes</h3>
+            <div style="display: flex; gap: var(--space-4); align-items: center;">
+                <button class="btn-premium">Botão Principal</button>
+                <div class="status-badge-btn status-active">STATUS ATIVO</div>
+                <div class="status-badge-btn status-inactive">STATUS INATIVO</div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module">
+        import { applyTheme } from '../../assets/js/pages/temas.page.js';
+
+        window.setTheme = (name) => {
+            applyTheme(name);
+            
+            // Feedback visual no card selecionado
+            document.querySelectorAll('.preset-card').forEach(card => {
+                card.style.borderColor = 'var(--border-glass)';
+            });
+            event.currentTarget.style.borderColor = 'var(--accent-primary)';
+        };
+
+        // Inicializar seleção visual
+        document.addEventListener('DOMContentLoaded', () => {
+            const current = localStorage.getItem('saipos_theme') || 'saipos';
+            // Aqui poderíamos marcar o card inicial
+        });
+    </script>
+</body>
+</html>

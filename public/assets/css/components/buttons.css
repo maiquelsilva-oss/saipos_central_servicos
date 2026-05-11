@@ -1,0 +1,8 @@
+/* Buttons Premium Styles */
+.btn-premium { position: relative; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white; padding: var(--space-3) var(--space-6); border-radius: var(--radius-md); font-weight: 600; font-size: var(--font-size-base); transition: var(--transition-normal); overflow: hidden; display: flex; align-items: center; justify-content: center; border: none; }
+.btn-premium:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); filter: brightness(1.1); }
+.btn-premium:active { transform: translateY(0); }
+.btn-premium:disabled { background: var(--text-muted); cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-loading { pointer-events: none; opacity: 0.8; }
+.btn-loading::after { content: ""; position: absolute; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top-color: white; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

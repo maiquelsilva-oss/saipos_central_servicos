@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Rateio - ProcureEase</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../assets/css/components/forms.css">
+    <script src="../assets/js/theme-loader.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-8);
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+        }
+
+        .stat-label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; display: block; margin-top: 4px; }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-glass);
+            margin-bottom: var(--space-6);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 10px 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-primary);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .table-premium {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-premium th {
+            text-align: left;
+            padding: 12px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .table-premium td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 13px;
+        }
+
+        .btn-group { display: flex; gap: 8px; }
+
+        .input-inline {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid transparent;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            width: 80px;
+        }
+
+        .input-inline:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-8);">
+            <div>
+                <a href="rateio-mensal.html" style="color: var(--accent-primary); text-decoration: none; font-size: 12px;">← Voltar à Lista</a>
+                <h1 id="competencia-titulo" style="font-size: 2rem; letter-spacing: -1px; margin-top: 4px;">Competência: ...</h1>
+                <span id="competencia-status" class="badge" style="margin-top: 8px; display: inline-block;">Carregando...</span>
+            </div>
+            <div class="btn-group">
+                <button id="btn-importar-csv" class="btn-secondary">Importar CSV</button>
+                <button id="btn-fechar-competencia" class="btn-primary">Fechar Competência</button>
+            </div>
+        </header>
+
+        <div class="stats-summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Headcount</span>
+                <span id="total-headcount" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Centros de Custo</span>
+                <span id="total-centros" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Percentual Total</span>
+                <span id="total-percentual" class="stat-value">0%</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Diferença de Arredondamento</span>
+                <span id="diff-arredondamento" class="stat-value">0.00</span>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="tab-calculos">Resumo por Centro</button>
+            <button class="tab-btn" data-tab="tab-colaboradores">Base de Colaboradores</button>
+            <button class="tab-btn" data-tab="tab-parceiros">Rateios Manuais / Parceiros</button>
+        </nav>
+
+        <!-- Tab: Resumo por Centro -->
+        <div id="tab-calculos" class="tab-content active">
+            <div class="stat-card" style="padding: 0;">
+                <table class="table-premium" id="table-resumo">
+                    <thead>
+                        <tr>
+                            <th>Centro de Custo</th>
+                            <th>Qtd. Colaboradores</th>
+                            <th>Participação (%)</th>
+                            <th>HubSpot</th>
+                            <th>Pipefy</th>
+                            <th>Ocupação</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Gerado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Base de Colaboradores -->
+        <div id="tab-colaboradores" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <input type="text" id="filtro-colaborador" class="input-premium" placeholder="Filtrar colaborador..." style="max-width: 300px;">
+                <button id="btn-add-colaborador" class="btn-secondary">+ Adicionar Manual</button>
+            </div>
+            <div class="stat-card" style="padding: 0;">
+                <table class="table-premium" id="table-colaboradores">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Centro de Custo</th>
+                            <th>Vínculo</th>
+                            <th style="width: 80px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Gerado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Parceiros -->
+        <div id="tab-parceiros" class="tab-content">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 15px;">
+                <button id="btn-add-parceiro" class="btn-secondary">+ Novo Rateio de Parceiro</button>
+            </div>
+            <div id="container-parceiros">
+                <!-- Cards de parceiros gerados via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../assets/js/pages/compras/rateio-detalhe.page.js"></script>
+</body>
+</html>

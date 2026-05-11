@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - ProcureEase</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../../assets/css/components/tables.css">
+    <script src="../../assets/js/theme-loader.js"></script>
+    <style>
+        /* Correção de contraste para o Seletor */
+        select.input-premium {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            cursor: pointer;
+            appearance: auto;
+        }
+        select.input-premium option {
+            background-color: #1a1a1a;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="padding: var(--space-8) 0;">
+        <header style="margin-bottom: var(--space-8); display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <a href="../cadastro-produtos-servicos.html" style="color: var(--accent-primary); font-size: var(--font-size-sm); display: block; text-decoration: none; margin-bottom: var(--space-2);">← Voltar ao Hub de Suprimentos</a>
+                <h1 style="font-size: 2.5rem; letter-spacing: -1px;">Gestão de Produtos</h1>
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Gestão da coleção 'produtos'</p>
+            </div>
+            <button class="btn-premium" id="btn-add-item">
+                <span>+ Novo Produto</span>
+            </button>
+        </header>
+
+        <!-- Bloco de Busca -->
+        <div class="glass-card" style="margin-bottom: var(--space-6); padding: var(--space-4); display: flex; align-items: center; gap: var(--space-4);">
+            <div style="flex: 1; position: relative;">
+                <input type="text" id="search-produto" class="input-premium" placeholder="🔍 Buscar produto por nome, categoria ou tipo..." style="margin-bottom: 0;">
+            </div>
+            <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">
+                Total: <span id="total-count">0</span>
+            </div>
+        </div>
+
+        <main id="produtos-container" class="glass-card" style="padding: var(--space-6); min-height: 200px;">
+            <div style="text-align: center; padding: var(--space-12);">
+                <p style="color: var(--text-secondary);">Carregando inventário...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Cadastro de Produto -->
+    <div id="modal-item" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass-card" style="width: 100%; max-width: 600px; padding: var(--space-8); border-color: var(--accent-primary);">
+            <h2 id="modal-title" style="margin-bottom: var(--space-6); font-size: var(--font-size-xl);">Novo Produto</h2>
+            <form id="form-item">
+                <input type="hidden" id="item-id">
+                
+                <div class="form-group">
+                    <label for="item-nome">Nome do Produto</label>
+                    <input type="text" id="item-nome" class="input-premium" placeholder="Ex: Papel A4 75g" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="item-categoria">Categoria</label>
+                        <select id="item-categoria" class="input-premium" required>
+                            <option value="">Carregando...</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="item-subcategoria">Subcategoria</label>
+                        <select id="item-subcategoria" class="input-premium" required disabled>
+                            <option value="">Selecione a Categoria primeiro...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="item-tipo">Tipo</label>
+                        <select id="item-tipo" class="input-premium" required>
+                            <option value="">Carregando...</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="item-unidade">Unidade</label>
+                        <select id="item-unidade" class="input-premium" required>
+                            <option value="">Carregando...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-ultimo-preco">Último Preço (Ref.)</label>
+                    <input type="number" step="0.01" id="item-ultimo-preco" class="input-premium" placeholder="0.00" required>
+                </div>
+                
+                <div style="margin-top: var(--space-12); display: flex; gap: var(--space-4);">
+                    <button type="button" class="btn-premium" style="background: rgba(255,255,255,0.05); color: var(--text-secondary); flex: 1;" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-premium" style="flex: 1;">
+                        <span class="btn-text">Salvar Produto</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="../../assets/js/pages/painel-de-controle/cadastro-produtos-servicos/produtos.page.js"></script>
+
+    <script>
+        window.closeModal = () => {
+            const modal = document.getElementById('modal-item');
+            if (modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

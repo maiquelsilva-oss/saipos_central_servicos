@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rateio Dinâmico Mensal - Saipos</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../../assets/css/components/tables.css">
+    <script src="../../assets/js/theme-loader.js"></script>
+    <style>
+        .competencia-card {
+            padding: var(--space-6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+            transition: var(--transition-normal);
+        }
+        .competencia-card:hover {
+            border-color: var(--accent-primary);
+            background: rgba(255,255,255,0.03);
+        }
+        .status-pill {
+            padding: var(--space-1) var(--space-3);
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-rascunho { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .status-fechado { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        
+        .rateio-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--space-6);
+        }
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+        .menu-item {
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            color: var(--text-secondary);
+        }
+        .menu-item.active {
+            background: rgba(242, 101, 34, 0.1);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+        .rules-table input {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: var(--space-2);
+            border-radius: var(--radius-sm);
+            width: 100%;
+        }
+        /* Ajuste de Contraste para Selects */
+        select.input-premium {
+            background-color: var(--bg-card) !important;
+            color: var(--text-primary) !important;
+        }
+        select.input-premium option {
+            background-color: #1a1c23; /* Fundo escuro fixo para as opções */
+            color: #ffffff;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="padding: var(--space-8) 0;">
+        <header style="margin-bottom: var(--space-8); display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <a href="configuracoes-financeiro.html" style="color: var(--accent-primary); font-size: var(--font-size-sm); display: block; text-decoration: none; margin-bottom: var(--space-2);">← Voltar</a>
+                <h1 style="font-size: 2.5rem; letter-spacing: -1px;">Rateio Dinâmico Mensal</h1>
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Gestão de headcount e distribuição financeira por competência.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4);">
+                <button class="btn-premium" style="background: rgba(255,255,255,0.05); color: var(--text-secondary);" id="btn-history">
+                    <span>Histórico</span>
+                </button>
+                <button class="btn-premium" id="btn-new-competencia">
+                    <span>Nova Competência</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- View: Lista de Competências (Default) -->
+        <main id="view-list" class="glass-card" style="padding: var(--space-6);">
+            <div id="competencias-list">
+                <p style="text-align: center; padding: 3rem; color: var(--text-secondary);">Carregando competências...</p>
+            </div>
+        </main>
+
+        <!-- View: Detalhe da Competência (Hidden por padrão) -->
+        <main id="view-detail" style="display: none;">
+            <div class="rateio-grid">
+                <aside class="sidebar-menu">
+                    <div class="menu-item active" data-section="resumo">📊 Resumo Geral</div>
+                    <div class="menu-item" data-section="headcount">👥 Headcount (Base)</div>
+                    <div class="menu-item" data-section="parceiros">🤝 Parceiros / Manual</div>
+                    
+                    <div style="margin-top: auto; padding-top: var(--space-8);">
+                        <button class="btn-premium" id="btn-close-competencia" style="width: 100%; background: var(--accent-primary);" onclick="window.showClosingTerm()">
+                            <span>Fechar Competência</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <div class="glass-card" style="padding: var(--space-8);">
+                    <div id="detail-content">
+                        <!-- Conteúdo dinâmico injetado via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Termo de Fechamento -->
+    <div id="modal-fechamento" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; z-index: 1000; padding: var(--space-4);">
+        <div class="glass-card" style="width: 100%; max-width: 600px; padding: var(--space-12); border: 1px solid var(--accent-primary);">
+            <div style="text-align: center; margin-bottom: var(--space-8);">
+                <div style="font-size: 3rem; margin-bottom: var(--space-4);">🔒</div>
+                <h2 style="font-size: 1.8rem; color: #fff;">Protocolo de Fechamento</h2>
+                <p style="color: var(--accent-primary); font-weight: 600;">Competência <span id="closing-comp-id">--/----</span></p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); padding: var(--space-6); border-radius: var(--radius-md); margin-bottom: var(--space-8); line-height: 1.6;">
+                <p style="margin-bottom: var(--space-4); font-size: 14px;">Ao confirmar o fechamento desta competência, você declara estar ciente de que:</p>
+                <ul style="font-size: 13px; color: var(--text-secondary); display: flex; flex-direction: column; gap: var(--space-3);">
+                    <li>✅ <b>IMUTABILIDADE:</b> Os percentuais calculados serão selados e não poderão ser editados futuramente.</li>
+                    <li>✅ <b>CONTRA-PARTIDA:</b> O sistema gerará as linhas de crédito/débito para garantir a Soma Zero contábil.</li>
+                    <li>✅ <b>DISPONIBILIDADE:</b> Este rateio passará a ser a referência oficial para todos os Pedidos de Compras deste período.</li>
+                </ul>
+            </div>
+
+            <label style="display: flex; gap: var(--space-4); align-items: flex-start; cursor: pointer; padding: var(--space-4); background: rgba(242, 101, 34, 0.05); border-radius: var(--radius-md); margin-bottom: var(--space-8);">
+                <input type="checkbox" id="check-ciencia" style="margin-top: 4px;" onchange="document.getElementById('confirm-final-close').disabled = !this.checked">
+                <span style="font-size: 13px; color: var(--text-primary);">Eu, na qualidade de responsável, li os termos acima e confirmo o fechamento definitivo desta competência financeira.</span>
+            </label>
+
+            <div style="display: flex; gap: var(--space-4);">
+                <button class="btn-premium" style="flex: 1; background: rgba(255,255,255,0.05);" onclick="document.getElementById('modal-fechamento').style.display='none'">Cancelar</button>
+                <button class="btn-premium" id="confirm-final-close" style="flex: 1; background: var(--accent-primary);" disabled onclick="window.processFinalClosing()">
+                    <span>Confirmar Fechamento</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Regra de Parceiro -->
+    <div id="modal-regra-parceiro" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass-card" style="width: 100%; max-width: 600px; padding: var(--space-8);">
+            <h2 style="margin-bottom: var(--space-6);">Nova Regra de Parceiro</h2>
+            <form id="form-regra-parceiro">
+                <div class="form-group">
+                    <label>Parceiro / Fornecedor</label>
+                    <select id="regra-parceiro-nome" class="input-premium" required>
+                        <option value="Traction">Traction</option>
+                        <option value="Code Builder">Code Builder</option>
+                        <option value="Data Center">Data Center</option>
+                        <option value="Outro">Outro (Especificar na descrição)</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: var(--space-4); display: flex; justify-content: space-between; align-items: center;">
+                    <label style="font-size: 12px; color: var(--text-secondary);">Distribuição do Rateio</label>
+                    <button type="button" class="btn-premium" style="padding: 4px 12px; font-size: 11px;" id="btn-add-cc-regra">+ Adicionar Centro</button>
+                </div>
+
+                <div style="max-height: 500px; overflow-y: auto; margin-bottom: var(--space-6);">
+                    <table class="premium-table" style="font-size: 12px;">
+                        <thead>
+                            <tr>
+                                <th>Centro de Custo</th>
+                                <th style="width: 100px; text-align: center;">Qtd / Peso</th>
+                                <th style="width: 100px; text-align: center;">Percentual</th>
+                                <th style="width: 40px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="regra-cc-body">
+                            <!-- Linhas dinâmicas -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="text-align: right; margin-bottom: var(--space-8); padding-right: var(--space-6);">
+                    <span style="font-size: 12px; color: var(--text-secondary);">Total: </span>
+                    <span id="regra-total-percent" style="font-weight: 700; color: var(--accent-primary);">0.00%</span>
+                </div>
+
+                <div style="display: flex; gap: var(--space-4);">
+                    <button type="button" class="btn-premium" style="background: rgba(255,255,255,0.05);" onclick="document.getElementById('modal-regra-parceiro').style.display='none'">Cancelar</button>
+                    <button type="submit" class="btn-premium" id="btn-save-regra" disabled><span>Salvar Regra</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modais e Templates -->
+    <div id="modal-competencia" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass-card" style="width: 100%; max-width: 450px; padding: var(--space-8);">
+            <h2 style="margin-bottom: var(--space-6);">Nova Competência</h2>
+            <form id="form-competencia">
+                <div class="form-group">
+                    <label>Mês / Ano</label>
+                    <div style="display: flex; gap: var(--space-4);">
+                        <select id="comp-mes" class="input-premium" required>
+                            <option value="01">Janeiro</option>
+                            <option value="02">Fevereiro</option>
+                            <option value="03">Março</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Maio</option>
+                            <option value="06">Junho</option>
+                            <option value="07">Julho</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                        <select id="comp-ano" class="input-premium" required>
+                            <option value="2025">2025</option>
+                            <option value="2026" selected>2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descrição (Opcional)</label>
+                    <input type="text" id="comp-desc" class="input-premium" placeholder="Ex: Rateio Março - Headcount Atualizado">
+                </div>
+                <div style="margin-top: var(--space-8); display: flex; gap: var(--space-4);">
+                    <button type="button" class="btn-premium" style="background: rgba(255,255,255,0.05);" onclick="document.getElementById('modal-competencia').style.display='none'">Cancelar</button>
+                    <button type="submit" class="btn-premium"><span>Criar</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="../../assets/js/pages/painel-de-controle/configuracoes-financeiro/estrutura-rateio.page.js"></script>
+</body>
+</html>

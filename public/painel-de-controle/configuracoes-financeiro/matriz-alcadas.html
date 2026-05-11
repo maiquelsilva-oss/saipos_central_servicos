@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz de Alçadas (Pedidos) - Saipos</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../../assets/css/components/tables.css">
+    <script src="../../assets/js/theme-loader.js"></script>
+</head>
+<body>
+    <div class="container" style="padding: var(--space-8) 0;">
+        <header style="margin-bottom: var(--space-8); display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <a href="configuracoes-financeiro.html" style="color: var(--accent-primary); font-size: var(--font-size-sm); display: block; text-decoration: none; margin-bottom: var(--space-2); opacity: 0.8; transition: opacity 0.3s;">← Governança Financeira</a>
+                <h1 style="font-size: 2.8rem; letter-spacing: -1.5px; font-weight: 800; background: linear-gradient(135deg, #fff 0%, #aaa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Matriz de Autoridade</h1>
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm); max-width: 500px;">Configure os limites de alçada e a esteira de aprovação para pedidos de compra em escala global.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: center;">
+                <div class="tabs-premium" style="display: flex; background: rgba(255,255,255,0.03); padding: 5px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px);">
+                    <button class="tab-btn active" data-currency="BRL" onclick="window.switchCurrency('BRL')">BRL (R$)</button>
+                    <button class="tab-btn" data-currency="USD" onclick="window.switchCurrency('USD')">USD ($)</button>
+                    <button class="tab-btn" data-currency="EUR" onclick="window.switchCurrency('EUR')">EUR (€)</button>
+                </div>
+                <button class="btn-premium" id="btn-save-alcadas">
+                    <span>Salvar Governança</span>
+                </button>
+            </div>
+        </header>
+
+        <style>
+            .tab-btn { background: none; border: none; color: var(--text-secondary); padding: 10px 24px; cursor: pointer; border-radius: 8px; font-size: 13px; font-weight: 700; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+            .tab-btn.active { background: var(--accent-primary) !important; color: #fff !important; box-shadow: 0 8px 20px rgba(242, 101, 34, 0.3); transform: translateY(-1px); }
+            .tab-btn:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.08); }
+            
+            .input-premium:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.1); outline: none; }
+            .gestor-label { transition: all 0.2s; border: 1px solid rgba(255,255,255,0.05); }
+            .gestor-label:hover { background: rgba(255,255,255,0.08) !important; border-color: rgba(255,255,255,0.15); }
+            .gestor-label:has(input:checked) { background: rgba(242, 101, 34, 0.1) !important; border-color: var(--accent-primary); color: #fff; }
+        </style>
+
+        <main class="glass-card" style="padding: var(--space-8); border-radius: var(--radius-xl);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-8);">
+                <div>
+                    <h3 style="color: #fff; font-size: 1.4rem; letter-spacing: -0.5px;">Esteira de Aprovação</h3>
+                    <p style="color: var(--text-secondary); font-size: 12px;">Defina os níveis de liberação para a moeda selecionada.</p>
+                </div>
+                <button class="btn-premium" onclick="window.addNivel()" style="padding: 8px 20px; font-size: 12px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                    + Adicionar Nível
+                </button>
+            </div>
+            <table class="premium-table">
+                <thead>
+                    <tr>
+                        <th style="width: 130px;">Identificação</th>
+                        <th style="width: 180px; text-align: center;">Mínimo (Incluído)</th>
+                        <th style="width: 180px; text-align: center;">Máximo (Até)</th>
+                        <th>Autoridade de Aprovação</th>
+                        <th style="width: 60px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="alcadas-body">
+                    <!-- Gerado via JS -->
+                </tbody>
+            </table>
+        </main>
+
+        <section class="glass-card" style="margin-top: var(--space-8); padding: var(--space-8); background: linear-gradient(135deg, rgba(242, 101, 34, 0.08) 0%, rgba(242, 101, 34, 0) 100%); border-color: rgba(242, 101, 34, 0.2);">
+            <div style="display: flex; gap: var(--space-6); align-items: flex-start;">
+                <div style="background: var(--accent-primary); padding: 12px; border-radius: 12px; box-shadow: 0 4px 15px rgba(242, 101, 34, 0.3);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </div>
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 0.8rem; font-size: 1.1rem;">Protocolo de Governança</h4>
+                    <ul style="font-size: 13px; color: var(--text-secondary); list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); line-height: 1.6;">
+                        <li style="display: flex; gap: 8px;"><span style="color: var(--accent-primary);">●</span> O sistema cruza o valor líquido do pedido com a moeda correspondente.</li>
+                        <li style="display: flex; gap: 8px;"><span style="color: var(--accent-primary);">●</span> Todos os gestores marcados em um nível recebem notificação simultânea.</li>
+                        <li style="display: flex; gap: 8px;"><span style="color: var(--accent-primary);">●</span> Níveis sem gestores selecionados serão pulados automaticamente no workflow.</li>
+                        <li style="display: flex; gap: 8px;"><span style="color: var(--accent-primary);">●</span> Valores sobrepostos ou lacunas podem causar atrasos na esteira de compras.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="../../assets/js/pages/painel-de-controle/configuracoes-financeiro/matriz-alcadas.page.js"></script>
+</body>
+</html>

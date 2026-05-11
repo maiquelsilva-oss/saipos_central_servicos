@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rateio Mensal - ProcureEase</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../assets/css/components/forms.css">
+    <script src="../assets/js/theme-loader.js"></script>
+    <style>
+        .rateio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8);
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .competencia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .competencia-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            transition: var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competencia-card:hover {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .status-rascunho { background: rgba(245, 158, 11, 0.1); color: var(--accent-warning); }
+        .status-fechado { background: rgba(16, 185, 129, 0.1); color: var(--accent-success); }
+        .status-utilizado { background: rgba(59, 130, 246, 0.1); color: var(--accent-primary); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: var(--glass-blur);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .table-premium {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-4);
+        }
+
+        .table-premium th {
+            text-align: left;
+            padding: var(--space-3);
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .table-premium td {
+            padding: var(--space-3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 14px;
+        }
+
+        .import-zone {
+            border: 2px dashed var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            text-align: center;
+            margin-bottom: var(--space-6);
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .import-zone:hover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="rateio-container">
+        <header class="header-actions">
+            <div>
+                <a href="central-compras.html" style="color: var(--accent-primary); text-decoration: none; font-size: 12px;">← Voltar</a>
+                <h1 style="font-size: 2rem; letter-spacing: -1px; margin-top: 4px;">Rateio Dinâmico Mensal</h1>
+            </div>
+            <button id="btn-nova-competencia" class="btn-primary">
+                <span>+ Nova Competência</span>
+            </button>
+        </header>
+
+        <section id="lista-competencias" class="competencia-grid">
+            <!-- Cards gerados via JS -->
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; opacity: 0.5;">
+                Carregando competências...
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Nova Competência -->
+    <div id="modal-competencia" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: var(--space-6);">Criar Nova Competência</h2>
+            <form id="form-nova-competencia">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Mês</label>
+                        <select class="input-premium" name="mes" required>
+                            <option value="1">Janeiro</option>
+                            <option value="2">Fevereiro</option>
+                            <option value="3">Março</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Maio</option>
+                            <option value="6">Junho</option>
+                            <option value="7">Julho</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ano</label>
+                        <input type="number" class="input-premium" name="ano" value="2026" required>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>Clone de Anterior (Opcional)</label>
+                    <select class="input-premium" name="clone_id">
+                        <option value="">Nenhuma (Iniciar do zero)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button type="button" class="btn-secondary close-modal" style="flex: 1;">Cancelar</button>
+                    <button type="submit" class="btn-primary" style="flex: 1;">Criar Competência</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../assets/js/pages/compras/rateio-mensal.page.js"></script>
+</body>
+</html>

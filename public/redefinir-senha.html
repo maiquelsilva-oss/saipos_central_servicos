@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Senha - Saipos</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <script src="assets/js/theme-loader.js"></script>
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: radial-gradient(circle at top right, #1a1f2e, var(--bg-primary)); }
+        .reset-container { width: 100%; max-width: 400px; padding: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="reset-container">
+        <div class="glass-card" style="padding: 2.5rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: var(--font-size-xl); margin-bottom: 0.5rem;">Crie sua nova senha</h2>
+                <p id="user-display" style="color: var(--text-secondary); font-size: var(--font-size-sm);"></p>
+            </div>
+
+            <form id="form-new-password">
+                <div class="form-group">
+                    <label for="password">Nova Senha</label>
+                    <input type="password" id="password" class="input-premium" placeholder="••••••••" required minlength="6">
+                </div>
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="confirm-password">Confirmar Nova Senha</label>
+                    <input type="password" id="confirm-password" class="input-premium" placeholder="••••••••" required minlength="6">
+                </div>
+                
+                <button type="submit" id="btn-save" class="btn-premium" style="margin-top: 2rem; width: 100%;">
+                    <span>Salvar e Acessar</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { loginAnonymously, deleteCurrentUser } from './assets/js/firebase/firebase.auth.js';
+        import { resetUserPassword } from './assets/js/firebase/firebase.functions.js';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email');
+        const token = urlParams.get('token');
+
+        // Autenticar anonimamente para ter permissão (Opcional se a Function for onCall pública, mas bom manter padrão)
+        try {
+            await loginAnonymously();
+        } catch (e) {
+            console.error("Erro na auth temporária:", e);
+        }
+
+        if (!email || !token) {
+            alert("Acesso inválido. Solicite um novo código.");
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('user-display').textContent = email;
+
+        const form = document.getElementById('form-new-password');
+        const btnSave = document.getElementById('btn-save');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm-password').value;
+
+            if (pass !== confirm) {
+                alert("As senhas não coincidem.");
+                return;
+            }
+
+            btnSave.disabled = true;
+            btnSave.innerText = "Sincronizando com Servidor...";
+
+            try {
+                // Chama a Cloud Function que faz a ponte segura com o Firebase Auth
+                const result = await resetUserPassword(email, token, pass);
+
+                if (result.success) {
+                    alert("Senha alterada com sucesso no sistema!");
+                    
+                    // Limpar rastro anônimo
+                    await deleteCurrentUser();
+
+                    window.location.href = 'login.html';
+                } else {
+                    alert("Erro: " + result.message);
+                }
+            } catch (error) {
+                console.error("Erro ao salvar senha:", error);
+                alert("Erro ao salvar nova senha: " + (error.message || "Verifique o código ou tente novamente."));
+            } finally {
+                btnSave.disabled = false;
+                btnSave.innerText = "Salvar e Acessar";
+            }
+        });
+    </script>
+</body>
+</html>
